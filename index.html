@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <=========link==============> -->
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <title>Bookmarker</title>
+</head>
+<body>
+    
+    <main class="position-relative">
+        <!-- <====== title ========> -->
+        <header id="title">
+                <!-- <=======title-site====> -->
+            <div class="container text-center py-4">
+                <h1 class="py-2 position-relative">Bookmarker</h1>
+            </div>
+        </header>
+        <!-- <====== title ========> -->
+
+        <!-- <============ form data==========> -->
+        <section id="form" class="mt-2">
+            <div class="container py-4 px-3 d-flex flex-column justify-content-center align-items-center gap-4 w-100 ">
+                <!-- <=======title====> -->
+                <h2 class="text-center">
+                    <i class="fa-solid fa-bookmark"></i>
+                    Bookmark your favorite sites
+                    <i class="fa-solid fa-bookmark"></i>
+                </h2>
+                <!-- <------inout-Name--------> 
+                <div class="mb-3 w-100 " >
+                    <label for="name-site" class="form-label">
+                        <i class="fa-solid fa-book-bookmark pe-2"></i>
+                        Site Name
+                    </label>
+                    <input oninput="NameCorrect()" type="text" class="form-control d-inline-flex focus-ring focus-ring-warning py-1 px-2 text-decoration-none border rounded-2" id="name-site" placeholder="Bookmark">
+                </div>
+                <!-- <------inout-URL--------> 
+                <div class="mb-3 w-100" >
+                    <label for="Website-site" class="form-label">
+                        <i class="fa-solid fa-link pe-2"></i>
+                        Site URL
+                    </label>
+                    <input oninput="UrlCorrect()" type="url" class="form-control d-inline-flex focus-ring focus-ring-warning py-1 px-2 text-decoration-none border rounded-2" id="Websitesite" placeholder="Website URL">
+                </div>
+                <!-- <----button------------->
+                <div class="button text-center">
+                    <button onclick="addsite()" id="SubmitBtn" class="btn px-5 " type="submit">Submit</button>
+                </div>
+            </div>
+        </section>
+        <!-- <============ form data==========> -->
+
+        <!-- <========== table & data =========> -->
+        <section id="table" class="mt-4">
+            <table  class="table container text-center">
+                <thead>
+                    <tr>
+                        <th class="text-capitalize">index</th>
+                        <th class="text-capitalize">Website Name</th>
+                        <th class="text-capitalize">Visit</th>
+                        <th class="text-capitalize">Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="SiteList">
+                    
+                </tbody>
+            </table>
+        </section>
+        <!-- <========== table & data =========> -->
+
+        <!-- <====== Error Msg ================> -->
+        <div id="ErrorMsg" class="box-info position-absolute start-0 top-0 w-100 h-100 d-flex justify-content-center align-items-center d-none">
+            <div class="box-conent bg-white p-4 rounded-2 shadow-lg">
+                <header class="box-header w-100 d-flex justify-content-between align-items-center mb-4">
+                    <div class="circles d-flex">
+                        <span class="rounded-circle me-2"></span>
+                        <span class="rounded-circle me-2"></span>
+                        <span class="rounded-circle me-2"></span>
+                    </div>
+                    <button onclick="close()" class="btn border-0" id="closeBtn">
+                        <i class="fa-solid fa-xmark close fs-3"></i>
+                    </button>
+                </header>
+                <p class="m-0 pb-2">
+                    Site Name or Url is not valid, Please follow the rules below :
+                </p>
+                <ol class="rules list-unstyled m-0">
+                    <li>
+                        <i class="fa-regular fa-circle-right p-2"></i>Site name must
+                        contain at least 3 characters
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-circle-right p-2"></i>Site URL must be a
+                        valid one
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <!-- <====== Error Msg ================> -->
+
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
